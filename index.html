@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Club Application Form</title>
+
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- JavaScript -->
+    <script>
+        function confirmSubmit() {
+            return confirm("Are you sure you want to submit the form?");
+        }
+
+        function confirmReset() {
+            return confirm("Are you sure you want to reset the form?");
+        }
+
+        function checkEmpty(input) {
+            if (input.value.trim() === "") {
+                alert("This field cannot be empty.");
+                input.focus();
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <form method="post" action="submit"
+          onsubmit="return confirmSubmit();"
+          onreset="return confirmReset();">
+
+        <!-- Student ID -->
+        <label for="studentid">Student ID:</label>
+        <input type="number" id="studentid" name="studentid" placeholder="Input here" required>
+        <br><br>
+
+        <!-- Full Name -->
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Input here" required>
+        <br><br>
+
+        <!-- Birthday -->
+        <label for="birthday">Birthday:</label>
+        <input type="date" id="birthday" name="birthday" required>
+        <br><br>
+
+        <!-- Email -->
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" placeholder="Input here" required>
+        <br><br>
+
+        <!-- Mobile Phone -->
+        <label for="mobilephone">Mobile Phone:</label>
+        <input type="text" id="mobilephone" name="mobilephone" placeholder="Input here" required>
+        <br><br>
+
+        <!-- Grade Level -->
+        <label for="gradelevel">Grade Level:</label>
+        <select id="gradelevel" name="gradelevel" required>
+            <option value="">--Select--</option>
+            <option value="g7">Grade 7</option>
+            <option value="g8">Grade 8</option>
+            <option value="g9">Grade 9</option>
+            <option value="g10">Grade 10</option>
+            <option value="g11">Grade 11</option>
+            <option value="g12">Grade 12</option>
+        </select>
+        <br><br>
+
+        <!-- Intern / Extern -->
+        <label>Intern / Extern:</label>
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="internextern" value="Intern" required>
+                Intern
+            </label>
+            <label>
+                <input type="radio" name="internextern" value="Extern" required>
+                Extern
+            </label>
+        </div>
+        <br>
+
+        <!-- Club -->
+        <label for="clubsorg">Choose a Club/Organization:</label>
+        <select id="clubsorg" name="clubsorg" required>
+            <option value="">--Select--</option>
+            <option value="exposure">Exposure</option>
+            <option value="sagala">SaGala</option>
+            <option value="acts">ACTS</option>
+            <option value="pisayxyz">Pisay.XYZ</option>
+            <option value="labuyo">Labuyo</option>
+        </select>
+        <br><br>
+
+        <!-- Reason -->
+        <label for="reason">Why do you want to join?</label><br>
+        <textarea id="reason" name="reason" placeholder="Input here" required></textarea>
+        <br><br>
+
+        <!-- Buttons -->
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+
+    </form>
+</body>
+</html>
+
